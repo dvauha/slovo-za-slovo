@@ -8,7 +8,9 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "share": "node scripts/share.mjs",
-    "check:data": "tsx scripts/validate-data.mjs"
+    "check:data": "tsx scripts/validate-data.mjs",
+    "check:answers": "tsx scripts/audit-answers.mjs",
+    "qa:checking": "tsx scripts/qa-checking.mjs"
   },
   "dependencies": {
     "@fontsource/balsamiq-sans": "^5.3.1",

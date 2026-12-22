@@ -64,11 +64,13 @@ export function orderedOptions(question: Question): string[] {
 
 export function normalizeAnswer(value: string): string {
   return value
+    .normalize('NFC')
     .toLowerCase()
     .replace(/ё/g, 'е')
     .replace(/[«»"'`]/g, '')
-    .replace(/[.!?]+$/g, '')
     .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/[.!?,;:…]+$/g, '')
     .trim();
 }
 
@@ -78,6 +80,8 @@ export function isCorrect(question: Question, response: AnswerResponse): boolean
   }
   if (question.kind === 'multiple' && response.kind === 'multiple') {
     const given = new Set(response.values);
+    // Повторы в ответе не допускаются: пользователь выбирает каждый вариант один раз.
+    if (given.size !== response.values.length) return false;
     if (given.size !== question.correct.length) return false;
     return question.correct.every((id) => given.has(id));
   }
@@ -88,6 +92,9 @@ export function isCorrect(question: Question, response: AnswerResponse): boolean
     return accepted.includes(normalized);
   }
   if (question.kind === 'sort' && response.kind === 'sort') {
+    const assignedIds = Object.keys(response.assignments);
+    // В ответе должны быть ровно все слова задания, без пропусков и лишних ключей.
+    if (assignedIds.length !== question.items.length) return false;
     return question.items.every((item) => response.assignments[item.id] === item.bucket);
   }
   return false;
