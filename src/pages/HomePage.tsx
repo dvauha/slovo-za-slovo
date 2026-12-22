@@ -7,6 +7,7 @@ import {
   CheckCircle,
   Clock,
   Detective,
+  DeviceMobile,
   Flame,
   Footprints,
   Lightbulb,
@@ -18,6 +19,7 @@ import {
   type Icon,
 } from '@phosphor-icons/react';
 import { Brand } from '../components/Brand';
+import { InstallSheet } from '../components/InstallSheet';
 import { FoxMascot } from '../survey/FoxMascot';
 import { Stars, TOPIC_ICONS } from '../components/topicUi';
 import { useProgress } from '../context/ProgressContext';
@@ -28,6 +30,7 @@ import { loadSurvey } from '../survey/storage';
 import { getDailyXp, getEffectiveStreak, loadActiveRound } from '../lib/storage';
 import type { ActiveRound } from '../lib/learning';
 import { daysLabel, plural } from '../lib/format';
+import { isStandalone } from '../lib/install';
 import type { TopicId } from '../types';
 
 const FORMAT_ICONS: Record<FormatId, Icon> = {
@@ -74,6 +77,8 @@ export function HomePage() {
   const navigate = useNavigate();
   const { progress } = useProgress();
   const [snapshot] = useState<HomeSnapshot>(readSnapshot);
+  const [installOpen, setInstallOpen] = useState(false);
+  const [standalone] = useState(() => isStandalone());
 
   const dailyXp = getDailyXp(progress);
   const streak = getEffectiveStreak(progress);
@@ -261,6 +266,20 @@ export function HomePage() {
           </section>
         </section>
 
+        {!standalone && (
+          <div className="home-install-row">
+            <button
+              type="button"
+              className="btn btn--secondary home-install-btn"
+              onClick={() => setInstallOpen(true)}
+            >
+              <DeviceMobile size={20} weight="bold" />
+              Установить приложение
+            </button>
+            <span>С иконкой на главном экране, работает без интернета</span>
+          </div>
+        )}
+
         <footer className="home-footer">
           <span>
             Темы учебника С. В. Ломакович и Л. И. Тимченко, 4 класс. Задания авторские.
@@ -270,6 +289,8 @@ export function HomePage() {
           </span>
         </footer>
       </main>
+
+      {installOpen && <InstallSheet onClose={() => setInstallOpen(false)} />}
     </div>
   );
 }

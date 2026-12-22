@@ -14,9 +14,12 @@ import './styles/base.css';
 import './survey/survey.css';
 import './styles/app.css';
 import App from './App';
+import { registerServiceWorker } from './lib/install';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />
   </StrictMode>,
 );
+
+registerServiceWorker();

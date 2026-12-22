@@ -6,12 +6,25 @@ import qrcode from 'qrcode-terminal';
 
 const PORT = Number(process.env.PORT || 4173);
 const HOST = '0.0.0.0';
-const DIST_FILE = path.resolve('dist/index.html');
+const DIST_DIR = path.resolve('dist');
+const INDEX_FILE = path.join(DIST_DIR, 'index.html');
 
-if (!fs.existsSync(DIST_FILE)) {
+if (!fs.existsSync(INDEX_FILE)) {
   console.error('Не найден dist/index.html. Сначала выполните: npm run build');
   process.exit(1);
 }
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.png': 'image/png',
+  '.svg': 'image/svg+xml',
+  '.ico': 'image/x-icon',
+  '.apk': 'application/vnd.android.package-archive',
+  '.txt': 'text/plain; charset=utf-8',
+};
 
 function getLanAddresses() {
   const result = [];
@@ -23,20 +36,47 @@ function getLanAddresses() {
   return result;
 }
 
-const html = fs.readFileSync(DIST_FILE);
-
-const server = http.createServer((req, res) => {
-  if (req.url === '/favicon.ico') {
-    res.writeHead(204);
-    res.end();
-    return;
-  }
+function sendFile(res, filePath) {
+  const ext = path.extname(filePath).toLowerCase();
   res.writeHead(200, {
-    'Content-Type': 'text/html; charset=utf-8',
+    'Content-Type': MIME[ext] ?? 'application/octet-stream',
     'Cache-Control': 'no-cache',
     'X-Content-Type-Options': 'nosniff',
   });
-  res.end(html);
+  fs.createReadStream(filePath).pipe(res);
+}
+
+const server = http.createServer((req, res) => {
+  let pathname;
+  try {
+    pathname = decodeURIComponent(new URL(req.url ?? '/', 'http://localhost').pathname);
+  } catch {
+    res.writeHead(400);
+    res.end('Bad request');
+    return;
+  }
+
+  const relativePath = pathname.replace(/^\/+/, '') || 'index.html';
+  const filePath = path.resolve(DIST_DIR, relativePath);
+  if (filePath !== DIST_DIR && !filePath.startsWith(DIST_DIR + path.sep)) {
+    res.writeHead(403);
+    res.end('Forbidden');
+    return;
+  }
+
+  if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
+    sendFile(res, filePath);
+    return;
+  }
+
+  // Для клиентских маршрутов без расширения отдаём приложение.
+  if (!path.extname(relativePath)) {
+    sendFile(res, INDEX_FILE);
+    return;
+  }
+
+  res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+  res.end('Файл не найден');
 });
 
 server.listen(PORT, HOST, () => {

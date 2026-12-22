@@ -13,6 +13,8 @@
     "qa:checking": "tsx scripts/qa-checking.mjs"
   },
   "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
     "@fontsource/balsamiq-sans": "^5.3.1",
     "@fontsource/nunito": "^5.3.1",
     "@phosphor-icons/react": "^2.1.10",
@@ -22,6 +24,8 @@
     "react-router-dom": "^7.18.8"
   },
   "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.2.0",
     "@types/canvas-confetti": "^1.9.0",
     "@types/qrcode-terminal": "^0.12.2",
     "@types/react": "^19.2.0",
@@ -29,6 +33,7 @@
     "@vitejs/plugin-react": "^6.4.0",
     "playwright-core": "^1.66.1",
     "qrcode-terminal": "^0.12.0",
+    "sharp": "^0.35.6",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2",
     "vite": "^8.4.5",
