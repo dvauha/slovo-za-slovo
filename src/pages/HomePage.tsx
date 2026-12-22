@@ -169,7 +169,7 @@ export function HomePage() {
                         </span>
                       </>
                     ) : (
-                      <span className="topic-card__levels">3 разминки · 4 тренировки · 3 испытания</span>
+                      <span className="topic-card__levels">2 разминки · 4 тренировки · 4 испытания</span>
                     )}
                   </div>
                   <span className="topic-card__cta">

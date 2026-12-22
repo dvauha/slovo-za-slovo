@@ -48,9 +48,9 @@ import {
 import type { Difficulty, ExampleToken, Question, Topic, TopicId } from '../types';
 
 const DIFFICULTY_NOTES: Record<Difficulty, string> = {
-  1: 'Простые вопросы: узнаём и выбираем.',
-  2: 'Применяем правило в словах и предложениях.',
-  3: 'Ловушки и задания, где нужно рассуждать.',
+  1: 'Включаемся: применяем правило в коротких заданиях.',
+  2: 'Два шага: контекст, сравнение и выбор.',
+  3: 'Ловушки и рассуждения: нужно быть внимательным.',
 };
 
 const DIFFICULTY_ICONS: Record<Difficulty, Icon> = {
@@ -416,18 +416,18 @@ function TopicScreen({ topic }: { topic: Topic }) {
               <span className="eyebrow">Практика</span>
               <h2 id="practice-title">10 заданий с проверкой</h2>
               <p>
-                Задания идут от простых к сложным. Если ответишь неверно, объясним правило и дадим
-                похожее задание.
+                Задания идут от простых к сложным. Больше половины раунда: тренировка и испытания
+                с ловушками. Если ответишь неверно, объясним правило и дадим похожее задание.
               </p>
               <div className="round-cta__chips">
                 <span>
-                  <Sparkle size={17} weight="bold" />3 разминки
+                  <Sparkle size={17} weight="bold" />2 разминки
                 </span>
                 <span>
                   <Target size={17} weight="bold" />4 тренировки
                 </span>
                 <span>
-                  <Trophy size={17} weight="bold" />3 испытания
+                  <Trophy size={17} weight="bold" />4 испытания
                 </span>
               </div>
             </div>

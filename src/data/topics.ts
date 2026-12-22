@@ -111,8 +111,8 @@ export const LEVEL_META: Record<
   3: { title: 'Испытание', shortTitle: 'Испытание', icon: 'trophy' },
 };
 
-/** В каждом раунде ровно 10 заданий: 3 разминки, 4 тренировки и 3 испытания. */
-export const ROUND_PLAN: Array<1 | 2 | 3> = [1, 2, 2, 1, 2, 3, 1, 2, 3, 3];
+/** В каждом раунде ровно 10 заданий: 2 разминки, 4 тренировки и 4 испытания. */
+export const ROUND_PLAN: Array<1 | 2 | 3> = [1, 2, 2, 1, 2, 3, 2, 3, 3, 3];
 export const ROUND_SIZE = ROUND_PLAN.length;
 export const XP_FIRST_TRY = 10;
 export const XP_AFTER_HELP = 5;

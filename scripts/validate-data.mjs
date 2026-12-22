@@ -59,7 +59,7 @@ for (const topicId of TOPIC_IDS) {
 
 for (const topicId of TOPIC_IDS) {
   const c = counts[topicId];
-  if (c[1] < 3 || c[2] < 4 || c[3] < 3) errors.push(`Not enough questions for ${topicId}: ${JSON.stringify(c)}`);
+  if (c[1] < 2 || c[2] < 4 || c[3] < 4) errors.push(`Not enough questions for ${topicId}: ${JSON.stringify(c)}`);
 }
 
 console.log('Questions:', QUESTIONS.length);
