@@ -10,7 +10,9 @@
     "share": "node scripts/share.mjs",
     "check:data": "tsx scripts/validate-data.mjs",
     "check:answers": "tsx scripts/audit-answers.mjs",
-    "qa:checking": "tsx scripts/qa-checking.mjs"
+    "qa:checking": "tsx scripts/qa-checking.mjs",
+    "qa:pwa": "tsx scripts/qa-pwa.mjs",
+    "icons": "node scripts/generate-icons.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^9.2.0",
