@@ -1,0 +1,148 @@
+:root {
+  color-scheme: light;
+
+  --ink: #18213a;
+  --ink-soft: #3b4663;
+  --muted: #5f6a83;
+
+  --paper: #f4f6f9;
+  --surface: #ffffff;
+  --line: rgba(24, 33, 58, 0.14);
+  --line-strong: rgba(24, 33, 58, 0.24);
+
+  --accent: #ff6b2c;
+  --accent-strong: #d94b15;
+  --accent-soft: #ffe3d2;
+  --accent-tint: #fff3ea;
+
+  --sky: #dcecf7;
+  --sky-soft: #edf6fc;
+  --lemon: #ffe9a8;
+  --lemon-soft: #fff6d8;
+  --mint: #d9f1e2;
+  --mint-soft: #edf9f2;
+  --teal: #2a9d8f;
+
+  --success: #1c7c54;
+  --success-bg: #e2f4ea;
+  --danger: #b83b3b;
+  --danger-bg: #fbe7e5;
+
+  --font-display: 'Balsamiq Sans', 'Segoe UI', Tahoma, sans-serif;
+  --font-body: 'Nunito', 'Segoe UI', Tahoma, sans-serif;
+
+  --radius-card: 28px;
+  --radius-tile: 18px;
+  --radius-btn: 16px;
+  --radius-pill: 999px;
+
+  --border: 2px solid var(--ink);
+  --shadow-hard: 5px 5px 0 var(--ink);
+  --shadow-hard-sm: 3px 3px 0 var(--ink);
+  --shadow-soft: 0 18px 44px rgba(24, 33, 58, 0.1);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100dvh;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+body,
+button,
+input,
+textarea {
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+
+button,
+a,
+input,
+label {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+img,
+svg {
+  display: block;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
